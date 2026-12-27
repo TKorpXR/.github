@@ -49,7 +49,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Preview or migrate legacy issues
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           MIGRATION_MODE: ${{ inputs.mode }}
           ENTITY_FILTER: ${{ inputs.entity }}

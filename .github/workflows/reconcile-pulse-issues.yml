@@ -47,7 +47,7 @@ jobs:
           persist-credentials: false
 
       - name: Reconcile repository, project and fields
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           RECONCILE_MODE: ${{ inputs.mode || 'execute' }}
           LOOKBACK_DAYS: ${{ inputs['lookback-days'] || '14' }}

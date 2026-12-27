@@ -59,7 +59,7 @@ jobs:
           persist-credentials: false
 
       - name: Move tickets along branch, pull request and merge signals
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           SYNC_MODE: ${{ inputs.mode || 'execute' }}
         with:
