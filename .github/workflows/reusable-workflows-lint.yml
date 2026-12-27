@@ -1,0 +1,47 @@
+name: Reusable Workflows Lint (actionlint + zizmor)
+
+on:
+  workflow_call:
+    inputs:
+      runs-on:
+        description: "Label du runner cible (défaut : pulse-rootless)"
+        required: false
+        type: string
+        default: "pulse-rootless"
+      zizmor-config:
+        description: "Chemin optionnel vers un fichier zizmor.yml"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  workflows-lint:
+    runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Lint des workflows (actionlint)
+        run: |
+          docker run --rm --volume "$PWD:/repo" --workdir /repo \
+            rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 \
+            -color
+
+      - name: Audit de sécurité des workflows (zizmor)
+        env:
+          ZIZMOR_CONFIG: ${{ inputs.zizmor-config }}
+        run: |
+          set -euo pipefail
+          args=(--offline --format plain)
+          if [ -n "$ZIZMOR_CONFIG" ]; then
+            args+=(--config "$ZIZMOR_CONFIG")
+          fi
+          docker run --rm --volume "$PWD:/repo" --workdir /repo \
+            ghcr.io/zizmorcore/zizmor@sha256:1ba0035c343f50e85fde29beb0d78e4db448eaa0c762a11a09805d241424ee03 \
+            "${args[@]}" .github/workflows/

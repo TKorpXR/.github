@@ -1,0 +1,5 @@
+# Labels des runners auto-hébergés de l'organisation TKorpXR (ns3134985).
+self-hosted-runner:
+  labels:
+    - pulse-rootless
+    - pulse-db
